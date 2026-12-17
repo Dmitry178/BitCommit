@@ -1,0 +1,7 @@
+.bitcommit/
+.depagent/
+.idea/
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
