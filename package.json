@@ -1,0 +1,50 @@
+{
+  "name": "bitcommit",
+  "version": "0.1.0",
+  "description": "A local CLI and MCP server for safe AI-powered Git commits",
+  "type": "module",
+  "license": "MIT",
+  "author": "Dmitry Odegov",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dmitry178/BitCommit.git"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "bitcommit": "./dist/index.js",
+    "bcm": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "check:deprecated": "node scripts/check-deprecated.mjs",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run check:deprecated && npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "@iarna/toml": "^2.2.5",
+    "commander": "^15.1.0",
+    "minimatch": "^11.0.15",
+    "vite": "^8.4.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "typescript-deprecation": "npm:typescript@^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
