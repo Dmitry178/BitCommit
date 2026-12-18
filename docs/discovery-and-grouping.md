@@ -6,6 +6,8 @@ Do not traverse symbolic links or submodules when discovering projects. A comman
 
 Discovery exclusions affect project detection only: files within excluded projects still roll up to their nearest detected parent or root. `[ignore].exclude_paths` excludes paths from plans and commits; `omit_diff_paths` hides content from AI but retains paths in commits.
 
+Planning exclusion patterns apply independently of Git ignore rules and do not alter the Git index. A pattern without `/`, such as `_*`, matches a file or directory name at any depth; matching directories exclude their descendants. Patterns containing `/` match repository-relative paths and matching directories also exclude descendants. Excluded files are not included in the plan or AI payload; already-staged excluded files remain staged and must be reported as skipped. This is separate from the `exclude` command, which changes Git's local exclude file.
+
 Grouping is deterministic:
 
 - `single`: one group for all selected changes.
