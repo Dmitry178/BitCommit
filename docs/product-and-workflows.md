@@ -6,6 +6,8 @@ All commands resolve the repository root from the current directory. Repository 
 
 `init` creates the state directory, protective `.gitignore`, commented `config.toml`, and an initial project index. It tells the user to review settings. `--force` repairs missing defaults without overwriting user settings. `check [path]` discovers projects within the requested repository-relative subtree, updates the index without discarding user scope overrides or exclusions, and summarizes staged and unstaged changes by project.
 
+`check` also reports the effective configured grouping mode. Text output includes a short explanation of that mode; structured output exposes it as `grouping`. This describes the configured default, not an already generated commit plan.
+
 ## Plan
 
 By default, select staged changes only. If none are staged, an interactive terminal may offer selection of working-tree changes; non-interactive use requires `--all` to select tracked and untracked changes. When staged changes exist, `--all` does not expand the selection. Selection never mutates the real Git index.
