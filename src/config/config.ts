@@ -193,6 +193,24 @@ export function maskConfig(config: Config): Config {
   };
 }
 
+export function excludedFromPlanning(
+  path: string,
+  patterns: string[],
+): boolean {
+  const parts = path.split("/");
+  return patterns.some((rawPattern) => {
+    const pattern = rawPattern.replace(/\/+$/, "");
+    if (!pattern) return false;
+    const options = { dot: true, nonegate: true, nocomment: true };
+    if (!pattern.includes("/")) {
+      return parts.some((part) => minimatch(part, pattern, options));
+    }
+    return parts.some((_, index) =>
+      minimatch(parts.slice(0, index + 1).join("/"), pattern, options),
+    );
+  });
+}
+
 export function excludedProject(
   path: string,
   config: Config["discovery"],
