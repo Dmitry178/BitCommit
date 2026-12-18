@@ -23,7 +23,7 @@ export class InitError extends Error {
   }
 }
 
-async function safeRead(path: string): Promise<string | null> {
+export async function safeRead(path: string): Promise<string | null> {
   let handle: Awaited<ReturnType<typeof open>>;
   try {
     handle = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW);
@@ -71,7 +71,10 @@ async function createIfMissing(
   }
 }
 
-async function replaceFile(path: string, content: string): Promise<void> {
+export async function replaceFile(
+  path: string,
+  content: string,
+): Promise<void> {
   await safeRead(path);
   const tmp = `${path}.${randomUUID()}.tmp`;
   try {
