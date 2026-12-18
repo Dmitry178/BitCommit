@@ -38,12 +38,22 @@ it("shows the version, global options and available commands when invoked withou
   ]) {
     expect(result.stdout).toContain(command);
   }
+  for (const command of ["plan", "apply", "run", "mcp"]) {
+    expect(result.stdout).toMatch(
+      new RegExp(`^\\s+${command}\\b.*\\(not implemented\\)`, "m"),
+    );
+  }
+  for (const command of ["init", "check", "exclude"]) {
+    expect(result.stdout).not.toMatch(
+      new RegExp(`^\\s+${command}\\b.*\\(not implemented\\)`, "m"),
+    );
+  }
 });
 
-it("reports exclude as not implemented", () => {
-  const result = run("exclude", "example", "--json");
+it("reports invalid exclude arguments", () => {
+  const result = run("exclude", "--json");
   expect(result.status).toBe(1);
-  expect(JSON.parse(result.stdout).error.code).toBe("NOT_IMPLEMENTED");
+  expect(JSON.parse(result.stdout).error.code).toBe("INVALID_ARGUMENTS");
 });
 
 it("uses the package version and displays command-specific help", () => {
