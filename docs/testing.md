@@ -8,6 +8,7 @@ Required coverage:
 - Configuration precedence, safe initialization and repair, and secret masking.
 - Nested Git ignore rules, tracked ignored files, project discovery, index edits, exclusions, and deterministic grouping.
 - Local Git exclusions: exact literal paths and directory descendants, special characters, repeated requests, tracked and staged paths, all-or-nothing validation, higher-precedence negations, permissions, concurrent changes, symlink safety, linked worktrees, and CLI/MCP parity.
+- Include: local rule removal, force-staging a selected file ignored by `.gitignore`, directory and symlink rejection, preservation of unrelated index entries, and partial-failure reporting.
 - Filtering, mandatory secret exclusions, rename handling, budgeting, local-model fallback, response validation, formatting, and language.
 - Staged-only selection, partial staging, unstaged changes to the same file, untracked files, deletions, renames, unusual filenames and modes.
 - Symlink creation, modification, deletion, dangling and external targets, and secret filtering without following links; selected submodule changes and independent execution inside a submodule; sparse-checkout rejection for plan, apply, and run and safe init/check behavior.
