@@ -1,9 +1,10 @@
 # CLI Contract
 
-The executable is `bitcommit`, runnable through `npx bitcommit`. The package also exposes `bcm` as an alias for the same executable. Commands are `init`, `check [path]`, `exclude <path...>`, `plan`, `apply`, `run`, and `mcp`.
+The executable is `bitcommit`, runnable through `npx bitcommit`. The package also exposes `bcm` as an alias for the same executable. Commands are `init`, `check [path]`, `exclude <path...>`, `include <path...>`, `plan`, `apply`, `run`, and `mcp`.
 
 - `init --force` repairs configuration without replacing user values.
 - `exclude <path...>` adds exact untracked paths to the local Git exclude file; see [local Git exclusions](local-exclusions.md).
+- `include <path...>` removes matching exact rules from the local Git exclude file and force-stages explicitly selected ignored, untracked files.
 - `plan --all` / `-a`, `--mode atomic|monorepo|single`, `--style`, `--detail`, and `--lang` control selection and generation. `--mode` specifies grouping, not execution.
 - `apply --dry-run` previews; `--push` requests a push.
 - `run` performs the non-interactive pipeline; `--all` / `-a` selects all eligible changes when no staged changes exist, and `--push` requests a push.
