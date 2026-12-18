@@ -1,4 +1,5 @@
-export type Operation = "init" | "check" | "exclude" | "plan" | "apply" | "run";
+export type Operation =
+  "init" | "check" | "exclude" | "include" | "plan" | "apply" | "run";
 export type ExitCode = 0 | 1 | 2;
 
 export interface Diagnostic {
