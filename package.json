@@ -1,6 +1,6 @@
 {
   "name": "bitcommit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A local CLI and MCP server for safe AI-powered Git commits",
   "type": "module",
   "license": "MIT",
@@ -33,7 +33,7 @@
   "dependencies": {
     "@iarna/toml": "^2.2.5",
     "commander": "^15.1.0",
-    "minimatch": "^11.0.15",
+    "minimatch": "^11.0.18",
     "vite": "^8.4.4",
     "zod": "^4.6.7"
   },
@@ -43,7 +43,7 @@
     "esbuild": "^0.28.2",
     "tsup": "^9.0.0",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "typescript-deprecation": "npm:typescript@^6.0.3",
     "vitest": "^5.1.2"
   }
