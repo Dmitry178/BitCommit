@@ -13,6 +13,20 @@
 - Set up TypeScript, build tooling, automated tests, linting, and deprecated API checks.
 - Define the product scope, architecture, specifications, and implementation plan.
 
+## 0.1.1 Discovery and local Git exclusions
+
+### Added
+
+- Discover projects and report repository changes with `check`.
+- Add deterministic single, monorepo, and smart atomic grouping.
+- Add untracked paths to Git's local exclude file with `exclude`.
+- Remove exact local Git exclusion rules with `include`.
+- Force-stage explicitly selected ignored files with `include`.
+
+## 0.1.2 Snapshot and diff preparation
+
+### Added
+
 ### Current limitations
 
-- `check`, `exclude`, `plan`, `apply`, `run`, and the MCP server are not implemented yet.
+- `plan`, `apply`, `run`, and the MCP server are not implemented yet.
