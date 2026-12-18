@@ -1,5 +1,8 @@
 import { Command, CommanderError, Help, Option } from "commander";
 import packageInfo from "../package.json" with { type: "json" };
+import { checkCommand } from "./cli/commands/check.js";
+import { excludeCommand } from "./cli/commands/exclude.js";
+import { includeCommand } from "./cli/commands/include.js";
 import { initCommand } from "./cli/commands/init.js";
 import { failure } from "./errors.js";
 import { renderResult } from "./output.js";
@@ -9,6 +12,7 @@ const operations: Operation[] = [
   "init",
   "check",
   "exclude",
+  "include",
   "plan",
   "apply",
   "run",
@@ -84,15 +88,40 @@ export async function runCli(args: string[]): Promise<number> {
     .command("check")
     .argument("[path]")
     .description("Discover projects")
-    .action(unavailable("check"));
+    .action(async (path?: string) => {
+      const result = await checkCommand(process.cwd(), path);
+      const stream =
+        format === "json" || result.ok ? process.stdout : process.stderr;
+      stream.write(
+        `${renderResult(result, format, { bold: Boolean(stream.isTTY) && !process.env.NO_COLOR })}\n`,
+      );
+      exitCode = result.exitCode;
+    });
   program
     .command("exclude")
     .argument("<path...>")
     .description("Exclude local paths from Git without changing .gitignore")
-    .action(unavailable("exclude"));
+    .action(async (paths: string[]) => {
+      const result = await excludeCommand(process.cwd(), paths);
+      const stream =
+        format === "json" || result.ok ? process.stdout : process.stderr;
+      stream.write(`${renderResult(result, format)}\n`);
+      exitCode = result.exitCode;
+    });
+  program
+    .command("include")
+    .argument("<path...>")
+    .description("Remove local exclusions and stage ignored files")
+    .action(async (paths: string[]) => {
+      const result = await includeCommand(process.cwd(), paths);
+      const stream =
+        format === "json" || result.ok ? process.stdout : process.stderr;
+      stream.write(`${renderResult(result, format)}\n`);
+      exitCode = result.exitCode;
+    });
   program
     .command("plan")
-    .description("Generate or revise a commit plan")
+    .description("Generate or revise a commit plan (not implemented)")
     .option("-a, --all")
     .addOption(
       new Option("--mode <mode>").choices(["atomic", "monorepo", "single"]),
@@ -111,19 +140,19 @@ export async function runCli(args: string[]): Promise<number> {
     .action(unavailable("plan"));
   program
     .command("apply")
-    .description("Apply approved commits")
+    .description("Apply approved commits (not implemented)")
     .option("--dry-run")
     .option("--push")
     .action(unavailable("apply"));
   program
     .command("run")
-    .description("Run the non-interactive pipeline")
+    .description("Run the non-interactive pipeline (not implemented)")
     .option("-a, --all")
     .option("--push")
     .action(unavailable("run"));
   program
     .command("mcp")
-    .description("Start the MCP server")
+    .description("Start the MCP server (not implemented)")
     .action(() => {
       process.stderr.write(
         "NOT_IMPLEMENTED: The MCP server is not implemented yet.\n",
