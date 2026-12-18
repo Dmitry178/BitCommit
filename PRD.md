@@ -13,8 +13,9 @@ BitCommit helps developers turn selected repository changes into meaningful, rev
 
 ## Scope
 
-- CLI commands `init`, `check`, `exclude`, `plan`, `apply`, `run`, and `mcp`.
+- CLI commands `init`, `check`, `exclude`, `include`, `plan`, `apply`, `run`, and `mcp`.
 - Explicit local Git exclusions for untracked paths, available through the CLI and MCP without changing `.gitignore`.
+- Explicit removal of local Git exclusions and force-staging of selected ignored files through `include`.
 - Git-first project discovery, a user-editable project index, and configured exclusions.
 - Staged-first selection, explicit selection of all changes, deterministic grouping, incremental editable plans, and selective message regeneration.
 - Safe, isolated application of the exact selected content, with dry-run and optional push.
