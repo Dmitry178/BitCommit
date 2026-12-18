@@ -1,8 +1,16 @@
-# Specifications
+# Documentation
+
+Use this index to navigate the product requirements, design, implementation, and release history.
+
+## Product and architecture
+
+- [Product requirements](../PRD.md) – goals, users, and scope.
+- [Architecture](../ARCHITECTURE.md) – system structure and boundaries.
+- [Roadmap](../ROADMAP.md) – delivery stages.
+
+## Specifications
 
 These specifications define the current product contract. Amend the relevant specification before implementing a material behavior change.
-
-## Index
 
 - [Product workflows](product-and-workflows.md)
 - [CLI contract](cli-contract.md)
@@ -19,4 +27,10 @@ These specifications define the current product contract. Amend the relevant spe
 
 ## Implementation
 
-- [Implementation plan](implementation_plan.md)
+- [Implementation plan](implementation_plan.md) – detailed work and completion status.
+
+## Project information
+
+- [Project README](../README.md) – overview and usage.
+- [Changelog](../CHANGELOG.md) – changes grouped by release.
+- [MIT License](../LICENSE) – license terms.
