@@ -26,13 +26,16 @@ This plan turns the [product requirements](../PRD.md) and [specifications](READM
 
 ## 3. Discovery and grouping
 
-- [ ] Enumerate repository paths through Git and apply discovery and planning exclusions.
-- [ ] Implement project detection, editable index persistence, scope overrides, and `check [path]`.
-- [ ] Implement `exclude <path...>` with safe local Git exclude updates, tracked-path guards, and CLI tests.
-- [ ] Implement `single`, `monorepo`, and deterministic smart `atomic` grouping.
-- [ ] Test ignored and tracked files, nested projects, user edits, manifest/lockfile pairs, localization, and optional source/test pairs.
+- [x] Enumerate repository paths through Git and apply discovery and planning exclusions.
+- [x] Implement project detection, editable index persistence, scope overrides, and `check [path]`.
+- [x] Implement `exclude <path...>` with safe local Git exclude updates, tracked-path guards, and CLI tests.
+- [x] Implement `include <path...>` to remove exact local exclusion rules and force-stage explicitly selected ignored files, with directory and tracked-file safeguards and CLI tests.
+- [x] Implement `single`, `monorepo`, and deterministic smart `atomic` grouping.
+- [x] Test ignored and tracked files, nested projects, user edits, manifest/lockfile pairs, localization, and optional source/test pairs.
 
 **Done when:** `check` reports projects and changes consistently and grouping produces stable results for the same selected snapshot.
+
+**Verification:** Type checking, linting, build, and 39 tests passed, including Git discovery, grouping, local exclusions, explicit inclusion of ignored files, tracked-path guards, and linked worktrees. Exclusion writes use a cooperative lock and a pre-replacement comparison; concurrent editors that ignore the lock remain the user's responsibility.
 
 ## 4. Snapshot and diff preparation
 
